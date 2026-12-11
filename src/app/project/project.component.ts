@@ -6,6 +6,7 @@ import { Project } from '../project';
 import { KeywordService } from '../keyword.service';
 
 @Component({
+  standalone: false,
   selector: 'app-project',
   templateUrl: './project.component.html',
   styleUrls: ['./project.component.css']

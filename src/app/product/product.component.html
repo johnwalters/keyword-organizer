@@ -1,23 +1,43 @@
-<div class="product" *ngIf="!product.isDeleted">
-    <button class="btn btn-default btn-xs" *ngIf="!isConfirmRemovePending"   (click)="onDelete()">Remove Product</button>
-    <span *ngIf="isConfirmRemovePending" class="deleteConfirmPending">
-        <button class="btn btn-default btn-xs"  (click)="onDeleteCancel()">Cancel Remove Product</button>
-        <button class="btn btn-danger btn-xs"  (click)="onDeleteConfirm()">Confirm Remove Product</button>
+@if (!product.isDeleted) {
+<div class="product">
+    @if (!isConfirmRemovePending) {
+<button class="btn btn-secondary btn-sm"   (click)="onDelete()">Remove Product</button>
+}
+    @if (isConfirmRemovePending) {
+<span class="deleteConfirmPending">
+        <button class="btn btn-secondary btn-sm"  (click)="onDeleteCancel()">Cancel Remove Product</button>
+        <button class="btn btn-danger btn-sm"  (click)="onDeleteConfirm()">Confirm Remove Product</button>
 
     </span>
+}
   <h5>ASIN:
-    <input type="text" *ngIf="asinEditMode == MODE_EDIT" [(ngModel)]="product.asin">
-    <span *ngIf="asinEditMode == MODE_VIEW">{{product.asin}}</span>
-    <button class="btn btn-warning btn-xs" *ngIf="asinEditMode == MODE_EDIT" (click)="onSaveAsin()">Save ASIN</button>
-    <button class="btn btn-info btn-xs" *ngIf="asinEditMode == MODE_VIEW" (click)="onEnterAsinEditMode()">Edit</button>
+    @if (asinEditMode == MODE_EDIT) {
+<input type="text" [(ngModel)]="product.asin">
+}
+    @if (asinEditMode == MODE_VIEW) {
+<span>{{product.asin}}</span>
+}
+    @if (asinEditMode == MODE_EDIT) {
+<button class="btn btn-warning btn-sm" (click)="onSaveAsin()">Save ASIN</button>
+}
+    @if (asinEditMode == MODE_VIEW) {
+<button class="btn btn-info btn-sm" (click)="onEnterAsinEditMode()">Edit</button>
+}
   </h5>
   <div>
     <span>keywords: </span>
     <br>
-    <button class="btn btn-warning btn-xs" *ngIf="listEditMode == MODE_EDIT" (click)="onSaveList()">Save List</button>
-    <button class="btn btn-info btn-xs" *ngIf="listEditMode == MODE_VIEW" (click)="onEnterListEditMode()">Edit List</button>
-    <textarea *ngIf="listEditMode == MODE_EDIT" [(ngModel)]="product.keywordListText" placeholder="name" rows="100"></textarea>
-    <div *ngIf="listEditMode == MODE_VIEW">
+    @if (listEditMode == MODE_EDIT) {
+<button class="btn btn-warning btn-sm" (click)="onSaveList()">Save List</button>
+}
+    @if (listEditMode == MODE_VIEW) {
+<button class="btn btn-info btn-sm" (click)="onEnterListEditMode()">Edit List</button>
+}
+    @if (listEditMode == MODE_EDIT) {
+<textarea [(ngModel)]="product.keywordListText" placeholder="name" rows="100"></textarea>
+}
+    @if (listEditMode == MODE_VIEW) {
+<div>
 
       <table class="keyword-list-table" >
           <tr>
@@ -25,12 +45,16 @@
 
           </tr>
           <tbody >
-        <tr *ngFor='let keyword of product.keywordList'>
+        @for (keyword of product.keywordList; track keyword) {
+<tr>
           <td>{{keyword}}</td>
         </tr>
+}
       </tbody>
       </table>
     </div>
+}
     <!-- <button  (click)="onRemove()">Remove</button> -->
   </div>
 </div>
+}

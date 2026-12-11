@@ -1,27 +1,13 @@
-# KeywordOrganizer
+# Keyword Organizer
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 1.6.3.
+Install dependencies reproducibly with `npm ci`. The build uses Angular 22; use
+Node.js 22.22.3+, 24.15+, or 26+ (see the supported ranges in `package.json`).
 
-## Development server
+- `npm start`: serve the app at http://localhost:4200/.
+- `npm run build`: build production files in `dist/`.
+- `npm test -- --watch=false`: run the unit and route smoke tests using Vitest.
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files.
-
-## Code scaffolding
-
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
-
-## Build
-
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory. Use the `-prod` flag for a production build.
-
-## Running unit tests
-
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
-
-## Running end-to-end tests
-
-Run `ng e2e` to execute the end-to-end tests via [Protractor](http://www.protractortest.org/).
-
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI README](https://github.com/angular/angular-cli/blob/master/README.md).
+The legacy Angular CLI, Karma, and Protractor toolchain was replaced to remove
+their vulnerable dependency chains. Projects still use the browser's existing
+`keywords` localStorage entry.
+Bootstrap CSS is bundled locally; jQuery and Bootstrap JavaScript are not used.

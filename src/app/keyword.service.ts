@@ -4,7 +4,6 @@ import { KeywordContext } from './keywordContext';
 import { KeywordContextData } from './serialization/keywordContextData';
 import { Project } from './project';
 import { Product } from './product';
-import { appendNgContent } from '@angular/core/src/view/ng_content';
 
 @Injectable()
 export class KeywordService {

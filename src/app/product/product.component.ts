@@ -3,6 +3,7 @@ import { Product } from '../product';
 import { Project } from '../project';
 
 @Component({
+  standalone: false,
   selector: 'app-product',
   templateUrl: './product.component.html',
   styleUrls: ['./product.component.css']

@@ -8,6 +8,7 @@ import { ExcelGridParser } from '../excelGridParser';
 
 
 @Component({
+  standalone: false,
   selector: 'app-cells',
   templateUrl: './cells.component.html',
   styleUrls: ['./cells.component.css']

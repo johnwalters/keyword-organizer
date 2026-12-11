@@ -5,6 +5,7 @@ import { KeywordService } from '../keyword.service';
 import { Location } from '@angular/common';
 
 @Component({
+  standalone: false,
   selector: 'app-totals',
   templateUrl: './totals.component.html',
   styleUrls: ['./totals.component.css']
